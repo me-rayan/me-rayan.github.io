@@ -1,13 +1,9 @@
 # Security Policy
 
-## Supported Versions
-
-| Version    | Supported |
-| :--------- | :-------: |
-| >= `7.0.0` |     ✓     |
-| <= `6.0.0` |     ✗     |
+This is a static site, so there isn't much to attack, but if you find a security problem here, please tell me privately.
 
 ## Reporting a Vulnerability
 
-If you find a vulnerability, please report it to `cotes.chung@gmail.com`.
-We will try our best to respond within a week. Thank you for your time!
+Open the **Security** tab of this repository and click **Report a vulnerability**. Please don't open a public issue for it.
+
+I'll get back to you as soon as I can, and I'm happy to credit you once it's fixed.
