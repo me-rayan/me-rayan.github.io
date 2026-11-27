@@ -31,7 +31,7 @@ AI is getting plugged into everything now, with tools, agents and MCP servers at
 
 ## My Background Before Starting
 
-I'm comfortable with Python and the basics of web security. On the AI side, I had built that RAG chatbot with a local model, so I knew how retrieval works from the builder's side. What I didn't know was MCP, or how any of this looks when you're the one attacking it. You don't need machine learning math here. If you can read Python and understand an HTTP request, you'll be fine.
+I'm comfortable with Python and the basics of web security. On the AI side, I had built a RAG chatbot with a local model, so I knew how retrieval works from the builder's side. What I didn't know was MCP, or how any of this looks when you're the one attacking it. You don't need machine learning math here. If you can read Python and understand an HTTP request, you'll be fine.
 
 ## Course Material
 
