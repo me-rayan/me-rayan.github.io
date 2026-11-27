@@ -17,7 +17,6 @@
   }
 
   .header-banner {
-    padding: 2.5rem 1rem;
     text-align: center;
     background: linear-gradient(
       135deg,
@@ -27,23 +26,129 @@
     );
     background-size: cover;
     background-position: center;
-
-    @include bp.md {
-      padding: 3.5rem 1.75rem;
-    }
   }
 
+  /* Amiri, a classic Naskh made for Quranic text, in bold for the Bismillah.
+     Its letters run smaller than most Arabic fonts at the same size, so the sizes are a step up,
+     with a little less padding to keep the banner's height */
   .header-banner-text {
     color: rgb(255 255 255);
     font-family:
-      'Traditional Arabic', 'Arabic Typesetting', 'Noto Naskh Arabic', serif;
-    font-size: 2rem;
-    line-height: 1.6;
+      Amiri, 'Traditional Arabic', 'Arabic Typesetting', 'Noto Naskh Arabic',
+      serif;
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.8;
     margin: 0;
+    padding: 2.25rem 1rem;
 
     @include bp.md {
-      font-size: 2.75rem;
+      font-size: 3rem;
+      padding: 3.25rem 1.75rem;
     }
+  }
+
+  .header-rotator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.6rem 1rem;
+    border-top: 1px solid rgb(255 255 255 / 12%);
+    background: rgb(255 255 255 / 6%);
+    backdrop-filter: blur(8px);
+    text-align: center;
+
+    @include bp.md {
+      padding: 0.6rem 1.75rem;
+    }
+
+    /* Added by the script: one fixed line that never changes height. Its side padding moves into
+       the viewport, where an entry too long for the line fades out instead of being cut off */
+    &.is-single-line {
+      --rotator-edge: 1rem;
+
+      align-items: stretch;
+      height: 3.75rem;
+      min-height: 0;
+      padding: 0;
+
+      @include bp.md {
+        --rotator-edge: 1.75rem;
+
+        height: 4rem;
+      }
+
+      .header-rotator-viewport {
+        display: flex;
+        align-items: center;
+        padding: 0 var(--rotator-edge);
+        overflow: hidden;
+        mask-image: linear-gradient(
+          to right,
+          transparent,
+          rgb(0 0 0) var(--rotator-edge),
+          rgb(0 0 0) calc(100% - var(--rotator-edge)),
+          transparent
+        );
+      }
+
+      /* Centered when it fits. When it doesn't, the auto margins drop to zero,
+         so it starts at the line's start edge and runs past the other one */
+      .header-rotator-text {
+        flex: none;
+        max-width: none;
+        margin: 0 auto;
+        white-space: nowrap;
+      }
+    }
+  }
+
+  .header-rotator-viewport {
+    width: 100%;
+  }
+
+  /* Same font as the banner, in its regular weight, a step up in size for the same reason.
+     No letter-spacing or faux bold, both break the joined letters */
+  .header-rotator-text {
+    display: inline-block;
+    max-width: 48rem;
+    color: rgb(255 255 255);
+    font-family:
+      Amiri, 'Traditional Arabic', 'Arabic Typesetting', 'Noto Naskh Arabic',
+      serif;
+    font-size: 1.45rem;
+    font-weight: 400;
+    line-height: 2;
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
+
+    @include bp.md {
+      font-size: 1.6rem;
+    }
+
+    &.is-changing {
+      opacity: 0;
+      transform: translateY(0.35rem);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  /* The full list, for screen readers only */
+  .header-rotator-all {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 
   .header-intro {
@@ -60,12 +165,14 @@
   .header-now {
     display: flex;
     flex-wrap: wrap;
+    justify-content: space-between;
     gap: 0.25rem 1.5rem;
-    padding: 0 1rem 1.25rem;
+    padding: 0.85rem 1rem;
+    border-top: 1px solid var(--main-border-color);
     font-size: 0.85rem;
 
     @include bp.md {
-      padding: 0 1.75rem 1.5rem;
+      padding: 0.85rem 1.75rem;
     }
 
     a {

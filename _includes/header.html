@@ -28,6 +28,34 @@
       {% endif %}
     >
       <p class="header-banner-text" dir="auto">{{ header.banner.text }}</p>
+
+      <!--
+        The rotating line, frosted over the banner's background. The script below keeps it one line tall
+        and glides an entry too long for it sideways. Screen readers get the whole list once,
+        the visible line changes on a timer.
+        dir="auto" sits on the viewport, not the text, so the line itself starts on the right for Arabic
+      -->
+
+      {% assign rotator = header.rotator %}
+      {% if rotator.texts.size > 0 %}
+        <div class="header-rotator">
+          <div class="header-rotator-viewport" dir="auto">
+            <span
+              class="header-rotator-text"
+              aria-hidden="true"
+              data-interval="{{ rotator.interval | default: 30 }}"
+              data-speed="{{ rotator.speed | default: 60 }}"
+            >
+              {{- rotator.texts.first -}}
+            </span>
+          </div>
+          <ul class="header-rotator-all">
+            {% for text in rotator.texts %}
+              <li>{{ text }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
     </div>
 
     {% if header.intro %}
@@ -38,13 +66,13 @@
       <div class="header-now">
         {% if current_entry %}
           <a href="{{ '/timeline/' | relative_url }}">
-            <i class="fas fa-history fa-fw"></i>Currently: {{ current_entry.title }}
+            <i class="fas fa-history fa-fw me-1"></i>Currently: {{ current_entry.title }}
           </a>
         {% endif %}
 
         {% if latest_review %}
           <a href="{{ latest_review.url | relative_url }}">
-            <i class="fas fa-certificate fa-fw"></i>Latest review: {{ latest_review.title }}
+            <i class="fas fa-certificate fa-fw me-1"></i>Latest review: {{ latest_review.title }}
           </a>
         {% endif %}
       </div>
@@ -52,3 +80,120 @@
   </div>
 </header>
 <!-- #home-header -->
+
+{% if rotator.texts.size > 0 %}
+  <script>
+    /* Block comments only in this script: the site's HTML compressor joins it into one line,
+       so a line comment would swallow everything after it */
+    (() => {
+      const box = document.querySelector('#home-header .header-rotator');
+      const viewport = box && box.querySelector('.header-rotator-viewport');
+      const text = viewport && viewport.querySelector('.header-rotator-text');
+      if (!text) return;
+
+      const items = Array.from(box.querySelectorAll('.header-rotator-all li'), (li) => li.textContent.trim());
+
+      /* Start every visit on a random entry, without animating */
+      let current = Math.floor(Math.random() * items.length);
+      text.textContent = items[current];
+
+      /* Visitors who turn off animations keep that entry, still, wrapped onto more lines if it needs them */
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      /* From here on the strip is one line tall, whatever it shows */
+      box.classList.add('is-single-line');
+
+      const minimum = (parseFloat(text.dataset.interval) || 30) * 1000;
+      const speed = parseFloat(text.dataset.speed) || 60;
+      const hold = 2000;
+      const fade = 300;
+
+      let timer = 0;
+      let glide = null;
+      let paused = false;
+
+      const later = (step, wait) => {
+        clearTimeout(timer);
+        timer = setTimeout(step, wait);
+      };
+
+      const show = (index) => {
+        clearTimeout(timer);
+        if (glide) glide.cancel();
+        glide = null;
+
+        current = index;
+        text.textContent = items[index];
+        text.classList.remove('is-changing');
+
+        const style = getComputedStyle(viewport);
+        const room = viewport.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+        const extra = text.offsetWidth - room;
+
+        /* It fits: it stays centered until the next entry */
+        if (extra < 1) {
+          if (items.length > 1) later(next, minimum);
+          return;
+        }
+
+        /* Too long: hold on its first words, glide over to its last ones, and hold there.
+           It stays at least the interval, and longer when the glide needs it */
+        const travel = (extra / speed) * 1000;
+        const shift = style.direction === 'rtl' ? extra : -extra;
+
+        glide = text.animate([{ translate: '0px' }, { translate: `${shift}px` }], {
+          duration: travel,
+          delay: hold,
+          easing: 'linear',
+          fill: 'forwards'
+        });
+        if (paused) glide.pause();
+
+        glide.finished.then(() => later(next, Math.max(hold, minimum - hold - travel))).catch(() => {});
+      };
+
+      const next = () => {
+        if (paused || document.hidden) {
+          later(next, 500);
+          return;
+        }
+
+        let pick = current;
+        while (items.length > 1 && pick === current) pick = Math.floor(Math.random() * items.length);
+
+        text.classList.add('is-changing');
+        later(() => show(pick), fade);
+      };
+
+      /* Pointing at it pauses it, glide included */
+      box.addEventListener('pointerenter', () => {
+        paused = true;
+        if (glide && glide.playState === 'running') glide.pause();
+      });
+      box.addEventListener('pointerleave', () => {
+        paused = false;
+        if (glide && glide.playState === 'paused') glide.play();
+      });
+
+      /* A new width changes what fits: measure again and restart the current entry */
+      let width = viewport.clientWidth;
+      let resized = 0;
+      if (window.ResizeObserver) {
+        new ResizeObserver(() => {
+          if (viewport.clientWidth === width) return;
+          width = viewport.clientWidth;
+          clearTimeout(resized);
+          resized = setTimeout(() => show(current), 200);
+        }).observe(viewport);
+      }
+
+      /* Measure in the real font: wait for it to load, 3 seconds at most.
+         Asked inside a promise, so a browser that throws here still starts the line */
+      const css = getComputedStyle(text);
+      const font = `${css.fontWeight} ${css.fontSize} ${css.fontFamily}`;
+      const loaded = Promise.resolve().then(() => document.fonts && document.fonts.load(font, items.join(' ')));
+      const timeout = new Promise((resolve) => setTimeout(resolve, 3000));
+      Promise.race([loaded.catch(() => {}), timeout]).then(() => show(current));
+    })();
+  </script>
+{% endif %}

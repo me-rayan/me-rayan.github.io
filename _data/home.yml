@@ -4,6 +4,49 @@ banner:
   text: بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
   image: # optional background, as a site path. E.g. '/assets/img/home/banner.png'
 
+# The frosted line at the bottom of the banner, always one line tall. Each visit starts on a random entry
+# from `texts`, then it switches to another random one every `interval` seconds. An entry too long for the line
+# starts on its first words, glides sideways at `speed` pixels per second to show the rest, and stays until
+# it's done, even past `interval`. It pauses while the mouse is over it. Visitors who turn off animations get
+# one random entry that stays still, wrapped onto more lines if it needs them.
+# Each du'a is copied word for word from its source, noted above it with its grade. Verses are wrapped in ﴿ ﴾.
+rotator:
+  interval: 5
+  speed: 60
+  texts:
+    # Tirmidhi 3491. Tirmidhi: hasan gharib; al-Albani: da'if
+    - اللَّهُمَّ ارْزُقْنِي حُبَّكَ، وَحُبَّ مَنْ يَنْفَعُنِي حُبُّهُ عِنْدَكَ، اللَّهُمَّ مَا رَزَقْتَنِي مِمَّا أُحِبُّ فَاجْعَلْهُ قُوَّةً لِي فِيمَا تُحِبُّ، اللَّهُمَّ وَمَا زَوَيْتَ عَنِّي مِمَّا أُحِبُّ فَاجْعَلْهُ لِي فَرَاغًا فِيمَا تُحِبُّ
+    # Tirmidhi 3235. Tirmidhi and al-Bukhari: hasan sahih; al-Albani: sahih
+    - اللَّهُمَّ إِنِّي أَسْأَلُكَ فِعْلَ الْخَيْرَاتِ، وَتَرْكَ الْمُنْكَرَاتِ، وَحُبَّ الْمَسَاكِينِ، وَأَنْ تَغْفِرَ لِي وَتَرْحَمَنِي، وَإِذَا أَرَدْتَ فِتْنَةَ قَوْمٍ فَتَوَفَّنِي غَيْرَ مَفْتُونٍ، أَسْأَلُكَ حُبَّكَ، وَحُبَّ مَنْ يُحِبُّكَ، وَحُبَّ عَمَلٍ يُقَرِّبُ إِلَى حُبِّكَ
+    # Sahih Muslim 2721
+    - اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى
+    # Tirmidhi 3522. al-Albani: sahih
+    - يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ
+    # Abu Dawud 1522. al-Albani: sahih
+    - اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ
+    # Tirmidhi 3599, its opening. al-Albani: sahih
+    - اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي، وَعَلِّمْنِي مَا يَنْفَعُنِي، وَزِدْنِي عِلْمًا
+    # Ibn Majah 925. al-Albani: sahih
+    - اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلاً مُتَقَبَّلاً
+    # Sahih Muslim 2722
+    - اللَّهُمَّ آتِ نَفْسِي تَقْوَاهَا، وَزَكِّهَا أَنْتَ خَيْرُ مَنْ زَكَّاهَا، أَنْتَ وَلِيُّهَا وَمَوْلاَهَا
+    # Sahih Muslim 2722, same hadith
+    - اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لاَ يَنْفَعُ، وَمِنْ قَلْبٍ لاَ يَخْشَعُ، وَمِنْ نَفْسٍ لاَ تَشْبَعُ، وَمِنْ دَعْوَةٍ لاَ يُسْتَجَابُ لَهَا
+    # Sahih Muslim 2720
+    - اللَّهُمَّ أَصْلِحْ لِي دِينِيَ الَّذِي هُوَ عِصْمَةُ أَمْرِي، وَأَصْلِحْ لِي دُنْيَاىَ الَّتِي فِيهَا مَعَاشِي، وَأَصْلِحْ لِي آخِرَتِي الَّتِي فِيهَا مَعَادِي، وَاجْعَلِ الْحَيَاةَ زِيَادَةً لِي فِي كُلِّ خَيْرٍ، وَاجْعَلِ الْمَوْتَ رَاحَةً لِي مِنْ كُلِّ شَرٍّ
+    # Sahih Muslim 2725
+    - اللَّهُمَّ اهْدِنِي وَسَدِّدْنِي
+    # Sahih al-Bukhari 6369
+    - اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْجُبْنِ وَالْبُخْلِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ
+    # Ta-Ha 20:114
+    - ﴿رَبِّ زِدْنِي عِلْمًا﴾
+    # Ta-Ha 20:25–26
+    - ﴿رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي﴾
+    # Al Imran 3:8
+    - ﴿رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً ۚ إِنَّكَ أَنْتَ الْوَهَّابُ﴾
+    # Al-Baqarah 2:201
+    - ﴿رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ﴾
+
 intro: >-
   As-salamu alaykum, and welcome. This is where I write down what I learn along the way,
   so take your time, look around, and keep whatever is useful to you.
