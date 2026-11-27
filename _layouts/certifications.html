@@ -26,6 +26,7 @@ layout: page
       <div class="certification-grid">
         {% for post in group.items %}
           {% assign certification = post.certification %}
+          {% assign status_mod = '' %}
           {% assign badge = certification.badge | default: post.image.path | default: post.image %}
 
           {% if badge %}
@@ -39,86 +40,149 @@ layout: page
               <span class="certification-new">New</span>
             {% endif %}
 
-            {% if post.url %}
-              <a href="{{ post.url | relative_url }}" class="certification-body">
-            {% else %}
-              <div class="certification-body">
-            {% endif %}
-            <div class="certification-header">
-              {% if badge %}
-                <div class="certification-badge" style="background-image: url('{{ badge }}')"></div>
+            <div class="certification-top">
+              {% if post.url %}
+                <a href="{{ post.url | relative_url }}" class="certification-body">
               {% else %}
-                <div class="certification-badge default"><i class="fas fa-certificate"></i></div>
+                <div class="certification-body">
               {% endif %}
+              <div class="certification-header">
+                {% if badge %}
+                  <div class="certification-badge" style="background-image: url('{{ badge }}')"></div>
+                {% else %}
+                  <div class="certification-badge default"><i class="fas fa-certificate"></i></div>
+                {% endif %}
 
-              <div class="certification-heading">
-                <h3 class="certification-title">{{ post.title }}</h3>
+                <div class="certification-heading">
+                  <h3 class="certification-title">{{ post.title }}</h3>
 
-                {% if certification.provider %}
-                  <p class="certification-provider">{{ certification.provider }}</p>
+                  {% if certification.provider %}
+                    <p class="certification-provider">{{ certification.provider }}</p>
+                  {% endif %}
+
+                  {% if certification.status %}
+                    {% assign status_key = certification.status | downcase %}
+                    {% assign status_mod = 'default' %}
+                    {% if status_key contains 'pass' or status_key contains 'certified' %}
+                      {% assign status_mod = 'certified' %}
+                    {% elsif status_key contains 'studi'
+                      or status_key contains 'complete'
+                      or status_key contains 'progress'
+                    %}
+                      {% assign status_mod = 'studied' %}
+                    {% endif %}
+                    <span class="certification-status certification-status--{{ status_mod }}">
+                      {{- certification.status -}}
+                    </span>
+                  {% endif %}
+                </div>
+
+                {% if certification.rating %}
+                  <!-- The filled stars sit on top of the empty ones and are cut to the rating -->
+                  <div class="certification-rating" aria-label="{{ certification.rating }} out of 5">
+                    <div class="stars">
+                      {% for i in (1..5) %}
+                        <i class="fas fa-star"></i>
+                      {% endfor %}
+                    </div>
+                    <div class="stars filled" style="width: {{ certification.rating | times: 20 }}%">
+                      {% for i in (1..5) %}
+                        <i class="fas fa-star"></i>
+                      {% endfor %}
+                    </div>
+                  </div>
                 {% endif %}
               </div>
 
-              {% if certification.rating %}
-                <!-- The filled stars sit on top of the empty ones and are cut to the rating -->
-                <div class="certification-rating" aria-label="{{ certification.rating }} out of 5">
-                  <div class="stars">
-                    {% for i in (1..5) %}
-                      <i class="fas fa-star"></i>
-                    {% endfor %}
+              <div class="certification-meta">
+                {% if post.url %}
+                  <div>
+                    <i class="far fa-calendar fa-fw me-1"></i>
+                    Published: {{ post.date | date: '%B %-d, %Y' }}
                   </div>
-                  <div class="stars filled" style="width: {{ certification.rating | times: 20 }}%">
-                    {% for i in (1..5) %}
-                      <i class="fas fa-star"></i>
-                    {% endfor %}
+                {% elsif certification.review == 'pending' %}
+                  <div>
+                    <i class="far fa-hourglass fa-fw me-1"></i>
+                    Review coming soon
                   </div>
-                </div>
-              {% endif %}
-            </div>
+                {% endif %}
 
-            <div class="certification-meta">
-              {% if post.url %}
-                <div>
-                  <i class="far fa-calendar fa-fw me-1"></i>
-                  Published: {{ post.date | date: '%B %-d, %Y' }}
-                </div>
-              {% elsif certification.review == 'pending' %}
-                <div>
-                  <i class="far fa-hourglass fa-fw me-1"></i>
-                  Review coming soon
-                </div>
-              {% endif %}
-
-              {% if certification.status %}
-                <div>
-                  <i class="fas fa-award fa-fw me-1"></i>
-                  Status: {{ certification.status }}
-                </div>
-              {% endif %}
-
-              {% if certification.validity %}
-                <div>
-                  <i class="far fa-check-circle fa-fw me-1"></i>
-                  Validity: {{ certification.validity }}
-                </div>
-              {% endif %}
-            </div>
-            {% if post.url %}
-              </a>
-            {% else %}
+                {% if certification.validity %}
+                  <div>
+                    <i class="far fa-check-circle fa-fw me-1"></i>
+                    Validity: {{ certification.validity }}
+                  </div>
+                {% endif %}
               </div>
-            {% endif %}
+              {% if post.url %}
+                </a>
+              {% else %}
+                </div>
+              {% endif %}
 
-            {% if certification.proof %}
-              {% assign proof = certification.proof %}
+              {% if certification.proof %}
+                {% assign proof = certification.proof %}
 
-              {% unless proof contains '://' %}
-                {% assign proof = proof | relative_url %}
-              {% endunless %}
+                {% unless proof contains '://' %}
+                  {% assign proof = proof | relative_url %}
+                {% endunless %}
 
-              <a href="{{ proof }}" class="certification-proof" target="_blank" rel="noopener noreferrer">
-                <i class="fas fa-external-link-alt fa-fw"></i>View proof
-              </a>
+                <a href="{{ proof }}" class="certification-proof" target="_blank" rel="noopener noreferrer">
+                  <i class="fas fa-external-link-alt fa-fw"></i>View proof
+                </a>
+              {% elsif status_mod == 'certified' %}
+                <!-- A passed certification with no public link: the credential is shared privately -->
+                <span class="certification-proof certification-proof--request">
+                  <i class="fas fa-lock fa-fw"></i>Proof on request
+                </span>
+              {% endif %}
+            </div>
+
+            {% if certification.paths %}
+              <!--
+                One path shows at a time and the list scrolls: wheel, swipe or Tab.
+                With more than one path, dots stand in for the scrollbar, see the script at the bottom
+              -->
+              <div class="certification-paths">
+                <div class="certification-paths-list">
+                  {% for path in certification.paths %}
+                    {% assign path_url = path.url %}
+                    {% if path_url %}
+                      {% unless path_url contains '://' %}
+                        {% assign path_url = path_url | relative_url %}
+                      {% endunless %}
+                      <a href="{{ path_url }}" class="certification-path" target="_blank" rel="noopener noreferrer">
+                    {% else %}
+                      <div class="certification-path">
+                    {% endif %}
+                    <i class="far fa-circle fa-fw certification-path-icon"></i>
+                    <span class="certification-path-name">{{ path.name }}</span>
+                    {% assign pstate = path.state | default: 'in-progress' | downcase %}
+                    {% if pstate == 'passed' %}
+                      <span class="certification-path-status certification-path-status--passed">
+                        <i class="fas fa-circle-check fa-fw"></i>Passed
+                      </span>
+                    {% else %}
+                      <span class="certification-path-status certification-path-status--progress">
+                        <i class="fas fa-circle-half-stroke fa-fw"></i>In progress
+                      </span>
+                    {% endif %}
+                    {% if path_url %}
+                      </a>
+                    {% else %}
+                      </div>
+                    {% endif %}
+                  {% endfor %}
+                </div>
+
+                {% if certification.paths.size > 1 %}
+                  <div class="certification-paths-dots" aria-hidden="true">
+                    {% for path in certification.paths %}
+                      <span class="certification-paths-dot{% if forloop.first %} is-active{% endif %}"></span>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </div>
             {% endif %}
           </article>
         {% endfor %}
@@ -127,3 +191,46 @@ layout: page
   {% endfor %}
 </div>
 <!-- #certifications -->
+
+<!--
+  Lights the dot of the path in view, and scrolls to a path when its dot is clicked.
+  Block comments only inside: the site's HTML compressor joins the script into one line
+-->
+<script>
+  (() => {
+    document.querySelectorAll('#certifications .certification-paths-dots').forEach((column) => {
+      const list = column.parentElement.querySelector('.certification-paths-list');
+      const dots = Array.from(column.children);
+      if (!list || dots.length < 2) return;
+
+      /* Every path row has the same height, so the scroll position gives the row in view */
+      const rowHeight = () => list.scrollHeight / dots.length;
+
+      const update = () => {
+        if (!rowHeight()) return;
+        const index = Math.min(dots.length - 1, Math.round(list.scrollTop / rowHeight()));
+        dots.forEach((dot, i) => dot.classList.toggle('is-active', i === index));
+      };
+
+      list.addEventListener('scroll', update, { passive: true });
+      update();
+
+      /* A click anywhere in the column goes to the closest dot's path */
+      column.addEventListener('click', (event) => {
+        let target = 0;
+        let closest = Infinity;
+
+        dots.forEach((dot, i) => {
+          const box = dot.getBoundingClientRect();
+          const distance = Math.abs(event.clientY - (box.top + box.height / 2));
+          if (distance < closest) {
+            closest = distance;
+            target = i;
+          }
+        });
+
+        list.scrollTo({ top: target * rowHeight() });
+      });
+    });
+  })();
+</script>
