@@ -6,6 +6,19 @@
 # `status` is optional text. E.g. Active or Archived
 # `featured: true` is optional and lists the project first.
 
+- name: Quest-Ed
+  description: Chores, routines and rewards for families. Self-hosted, no ads, no tracking.
+  url: https://github.com/its-ratcode/quest-ed
+  status: Active
+  tags: [Flask, React, SQLite, Docker]
+  featured: true
+
+- name: Dodge Arena
+  description: A fast-paced top-down arena dodging game. Every shape and sound is made in code.
+  url: https://github.com/its-ratcode/dodge-arena
+  status: v1.0
+  tags: [Python, pygame]
+
 - name: me-rayan.github.io
   description: Personal blog built on the Chirpy theme.
   url: https://github.com/me-rayan/me-rayan.github.io
