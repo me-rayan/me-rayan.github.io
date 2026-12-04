@@ -18,12 +18,7 @@
 
   .header-banner {
     text-align: center;
-    background: linear-gradient(
-      135deg,
-      rgb(10 14 39) 0%,
-      rgb(23 49 117) 50%,
-      rgb(10 14 39) 100%
-    );
+    background: var(--home-banner-bg);
     background-size: cover;
     background-position: center;
   }

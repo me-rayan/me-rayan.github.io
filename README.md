@@ -6,7 +6,7 @@ It's live at <https://me-rayan.github.io>.
 
 ## Built with
 
-[Jekyll](https://jekyllrb.com) and the [Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy) theme. On top of the theme I added a homepage header and the Projects, Timeline and Certifications pages.
+[Jekyll](https://jekyllrb.com) and the [Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy) theme. On top of the theme I added a homepage header, the Projects, Timeline and Certifications pages, and a cipher-rain background that falls behind the whole site in both light and dark mode.
 
 ## Run it locally
 

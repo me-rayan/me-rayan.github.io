@@ -13,3 +13,159 @@
 ';
 
 /* append your custom style below */
+
+/* --- Cipher rain background ---
+   assets/js/cipher-rain.js draws falling glyphs on a fixed canvas behind the page, with a
+   veil over them, and the panels above turn to frosted glass so the rain shows softly
+   through. Each mode's colors are the --cipher-* variables in _sass/themes/, so Chirpy's
+   theme switch covers these rules too. */
+
+@mixin cipher-blur($blur: 18px, $saturate: 1.1) {
+  -webkit-backdrop-filter: blur($blur) saturate($saturate);
+  backdrop-filter: blur($blur) saturate($saturate);
+}
+
+@mixin cipher-glass {
+  @include cipher-blur;
+
+  background: var(--cipher-glass);
+  border: 1px solid var(--cipher-line);
+}
+
+#cipher-rain,
+#cipher-veil {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+#cipher-rain {
+  z-index: -2;
+}
+
+#cipher-veil {
+  z-index: -1;
+  background: var(--cipher-veil);
+}
+
+/* The page under the rain, which the body lets show through */
+:root {
+  background-color: var(--cipher-page);
+}
+
+body {
+  background: transparent;
+}
+
+/* Cards and panels */
+#home-header .header-body,
+.post-preview,
+.categories.card,
+#projects .project-card,
+#certifications .certification-card {
+  @include cipher-glass;
+}
+
+/* Chirpy's card shadow adds a 1px ring outside the hairline and a drop shadow made for a
+   solid page, so one soft shadow replaces it */
+#home-header .header-body,
+.post-preview,
+#projects .project-card,
+#certifications .certification-card {
+  box-shadow: var(--cipher-shadow);
+}
+
+/* The dark palette colors the categories card through --card-bg and --card-header-bg,
+   under its theme selector, so those are set here as well */
+.categories {
+  --card-bg: var(--cipher-glass);
+  --card-header-bg: var(--cipher-tint);
+
+  .card-header {
+    background-color: var(--cipher-tint);
+  }
+
+  .list-group-item {
+    --card-bg: transparent;
+
+    background-color: transparent;
+
+    &:last-child {
+      border-bottom-color: transparent;
+    }
+  }
+}
+
+/* The sidebar keeps a light blur, so the rain still shows through it. Below the lg
+   breakpoint the page slides aside as it opens, so only the rain is ever behind it. */
+#sidebar {
+  @include cipher-blur(2px, 1.15);
+
+  background: var(--cipher-sidebar);
+  border-right: 1px solid var(--cipher-line);
+}
+
+#panel-wrapper .access {
+  @include cipher-glass;
+
+  border-radius: variables.$radius-lg;
+  padding: 0.75rem 1rem;
+}
+
+/* A post's contents, a glass card like the panel. Its edge fades were made for a solid
+   page and show as smudges here, so they go. The padding is !important to replace the
+   Bootstrap spacing utilities on the element. */
+#toc-wrapper {
+  @include cipher-glass;
+
+  top: 1.5rem;
+  max-height: calc(100vh - 3rem);
+  border-radius: variables.$radius-lg;
+  padding: 0.75rem 1rem 0.5rem !important;
+
+  &::before,
+  &::after {
+    display: none;
+  }
+}
+
+.toc-border-cover {
+  display: none;
+}
+
+/* The contents bar that sticks to the top on smaller screens */
+#toc-bar {
+  @include cipher-blur;
+
+  background: var(--cipher-glass-strong);
+  border-bottom-color: var(--cipher-line);
+}
+
+/* The top bar and the footer blend into the page */
+#topbar-wrapper {
+  background-color: transparent;
+}
+
+footer {
+  background-color: transparent;
+  border-top-color: var(--cipher-line);
+}
+
+/* The search box keeps its own border, so focus still shows */
+search {
+  @include cipher-blur;
+
+  background: var(--cipher-glass-strong);
+}
+
+/* Tables in posts (the palettes give them translucent stripes) */
+.table-wrapper > table {
+  @include cipher-blur;
+
+  background-color: var(--cipher-glass);
+}
+
+/* An upcoming timeline entry keeps its hollow dot */
+#timeline .timeline-entry.next::after {
+  background-color: var(--cipher-page);
+}

@@ -59,13 +59,19 @@
   --post-list-text-color: rgb(175 176 177);
   --btn-patinator-text-color: var(--text-color);
   --btn-paginator-hover-color: #2e2e2e;
+  --home-banner-bg: linear-gradient(
+    135deg,
+    rgb(10 14 39 / 56%) 0%,
+    rgb(23 49 117 / 56%) 50%,
+    rgb(10 14 39 / 56%) 100%
+  ); /* translucent, so the background rain shows through */
 
   /* Posts */
   --toc-highlight: rgb(116 178 243);
   --toc-popup-border-color: #373737;
   --tag-hover: rgb(43 56 62);
-  --tb-odd-bg: #252526; /* odd rows of the posts' table */
-  --tb-even-bg: rgb(31 31 34); /* even rows of the posts' table */
+  --tb-odd-bg: var(--cipher-tint); /* odd rows of the posts' table */
+  --tb-even-bg: transparent; /* even rows of the posts' table */
   --tb-border-color: var(--tb-odd-bg);
   --footnote-target-bg: rgb(63 81 181);
   --btn-share-color: #6c757d;
@@ -115,6 +121,29 @@
   --code-header-icon-color: #565656;
   --clipboard-checked-color: #2bcc2b;
   --filepath-text-color: #cacaca;
+
+  /* Cipher rain background (the script reads page, ink and lead) */
+  --cipher-page: #070b08;
+  --cipher-ink: #4ae46e;
+  --cipher-lead: #d6ecda;
+  --cipher-veil:
+    radial-gradient(
+      135% 115% at 50% 38%,
+      rgb(5 8 6 / 0%) 0%,
+      rgb(5 8 6 / 35%) 56%,
+      rgb(3 5 4 / 92%) 100%
+    ),
+    rgb(4 7 5 / 75%);
+  --cipher-glass: rgb(16 19 21 / 44%);
+  --cipher-glass-strong: rgb(13 16 18 / 56%);
+  --cipher-line: rgb(120 200 140 / 14%);
+  --cipher-sidebar: linear-gradient(
+    180deg,
+    rgb(9 14 10 / 58%),
+    rgb(7 11 8 / 74%)
+  );
+  --cipher-shadow: rgb(0 0 0 / 40%) 0 6px 18px 0;
+  --cipher-tint: rgb(255 255 255 / 4%);
 
   .light {
     display: none;
