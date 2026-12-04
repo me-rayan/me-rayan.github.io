@@ -8,6 +8,10 @@ Gemfile.lock
 .jekyll-metadata
 _site
 
+# Drafts: kept local, never published. This is a public repo, so an unpublished
+# draft would still be readable in the source even though it's not on the site.
+_drafts/
+
 # RubyGems
 *.gem
 
